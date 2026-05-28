@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEPANSO — Protections Périodiques</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,"Times New Roman",serif;background:#faf8f4;color:#1c2b2a}
+  input,select,textarea,button{font-family:inherit}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-thumb{background:#2a9d8f;border-radius:3px}
+  a{color:#2a9d8f}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .fade-in{animation:fadeIn 0.3s ease forwards}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>window.LOGO_SRC = "data:image/png;base64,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";</script>
+<script type="text/babel">
+const {useState,useEffect,useCallback,useRef} = React;
+
+const C = {
+  teal:"#1a7a6e",tealLight:"#2a9d8f",tealPale:"#e0f2f0",
+  sand:"#f5f0e8",sandDark:"#e0d8c8",cream:"#faf8f4",
+  brown:"#7c5c3a",brownLight:"#a07850",
+  sage:"#5c7a5a",sagePale:"#e8f0e7",
+  ter:"#c4714a",terPale:"#fdecea",
+  gold:"#b08a4e",goldPale:"#fffbf0",
+  dark:"#1c2b2a",mid:"#4a6360",soft:"#8aa8a5",
+  white:"#ffffff",success:"#22c55e",warning:"#f59e0b",
+  purple:"#a67ba6",
+};
+
+const TEAMS = [
+  {id:"arguin",  label:"Équipe Arguin",        leader:"Benoit",                         wc:1,icon:"⚓",color:C.teal,       terrain:true},
+  {id:"cousseau",label:"Équipe Cousseau",       leader:"Charlotte / Cyril",              wc:2,icon:"🌿",color:C.sage,       terrain:true},
+  {id:"bruges",  label:"Équipe Bruges",         leader:"Charlotte / Cyril",              wc:1,icon:"🦆",color:C.brownLight,terrain:false},
+  {id:"siege",   label:"Équipe Siège Tauzia",   leader:"Xavier (Directeur SEPANSO Aq.)", wc:1,icon:"🏢",color:C.mid,        terrain:false},
+];
+
+const PRODUCTS = [
+  {id:"natracare",name:"Natracare",country:"🇬🇧",tier:"Bio Premium",color:C.teal,
+   certif:"GOTS · Soil Assoc. · Vegan",plastic:"Zéro plastique ✅",bleach:"Sans chlore ✅",
+   pads:{u:0.25,box:3.50,qty:14,link:"https://www.natracare.com/fr/"},
+   tWith:{u:0.28,box:4.50,qty:16,link:"https://www.natracare.com/fr/"},
+   tNo:{u:0.25,box:5.00,qty:20,link:"https://www.natracare.com/fr/"},
+   note:"Pionnière bio 1989 · Compostable · Biodégradable",where:"Biocoop · Naturalia · natracare.com",rse:5},
+  {id:"jho",name:"JHO",country:"🇫🇷",tier:"Bio Français",color:C.purple,
+   certif:"GOTS · Ecocert",plastic:"Emballage minimal ✅",bleach:"Sans chlore ✅",
+   pads:{u:0.53,box:null,qty:null,link:"https://www.jho.fr/"},
+   tWith:{u:0.59,box:null,qty:null,link:"https://www.jho.fr/"},
+   tNo:{u:0.53,box:null,qty:null,link:"https://www.jho.fr/"},
+   note:"Marque FR · Abonnement -10% · Reverse à des ONG",where:"jho.fr",rse:5},
+  {id:"organyc",name:"Organyc",country:"🇮🇹",tier:"Bio Pharmacie",color:C.gold,
+   certif:"ICEA · GOTS",plastic:"Amidon maïs ⚠️",bleach:"Sans chlore ✅",
+   pads:{u:0.45,box:4.48,qty:10,link:"https://www.organyc.com/fr/"},
+   tWith:{u:0.28,box:4.52,qty:16,link:"https://www.organyc.com/fr/"},
+   tNo:{u:0.29,box:null,qty:null,link:"https://www.organyc.com/fr/"},
+   note:"Dispo grande surface & pharmacies",where:"E.Leclerc · pharmacies · Amazon",rse:4},
+  {id:"cyclezen",name:"Cyclezen",country:"🇫🇷",tier:"Service Clé-en-Main",color:C.ter,
+   certif:"100% coton (non certifié bio)",plastic:"Non précisé ❓",bleach:"Non précisé ❓",
+   pads:{u:0.63,box:19,qty:30,link:"https://cyclezen.co"},
+   tWith:{u:0.53,box:16,qty:30,link:"https://cyclezen.co"},
+   tNo:{u:0.33,box:10,qty:30,link:"https://cyclezen.co"},
+   note:"Service géré · Distributeur inclus · Local Gironde",where:"cyclezen.co",rse:3,
+   distrib:{ht:99,ttc:118.80}},
+];
+
+const defaultData = () => ({
+  leadName:"",permanentW:"",temporaryW:"",interestedPct:70,
+  prefCups:15,prefTWith:35,prefTNo:25,prefPads:25,
+  wcType:"standard",hasWash:true,wallType:"concrete",humidity:"low",
+  needsBin:false,needsCompost:false,needsSanitizer:false,
+  needsEmergency:false,emergencyCtx:"",notes:"",
+  validated:false,
+});
+
+const totalW = d => (parseFloat(d.permanentW)||0)+(parseFloat(d.temporaryW)||0);
+const intW = d => Math.round(totalW(d)*(d.interestedPct/100));
+const prefSum = d => (d.prefCups||0)+(d.prefTWith||0)+(d.prefTNo||0)+(d.prefPads||0);
+const calcUnits = d => {
+  const total = intW(d)*12*3.5;
+  return {
+    cups: Math.round(total*(d.prefCups/100)),
+    tWith: Math.round(total*(d.prefTWith/100)),
+    tNo: Math.round(total*(d.prefTNo/100)),
+    pads: Math.round(total*(d.prefPads/100)),
+    total: Math.round(total),
+  };
+};
+
+// ── URL SYNC ──────────────────────────────────────────────────────
+function encodeState(s) {
+  try { return btoa(unescape(encodeURIComponent(JSON.stringify(s)))); } catch { return ""; }
+}
+function decodeState(s) {
+  try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch { return null; }
+}
+
+// ── SMALL COMPONENTS ─────────────────────────────────────────────
+const Pill = ({children,color=C.teal,bg}) => (
+  <span style={{display:"inline-block",padding:"2px 10px",borderRadius:20,fontSize:11,
+    fontWeight:700,background:bg||color+"22",color,letterSpacing:"0.04em"}}>{children}</span>
+);
+
+const Card = ({children,style,accent}) => (
+  <div style={{background:C.white,borderRadius:14,padding:"18px 22px",
+    boxShadow:"0 2px 16px rgba(26,122,110,0.08)",
+    borderLeft:accent?`4px solid ${accent}`:undefined,...style}}>{children}</div>
+);
+
+const Sec = ({children,color=C.teal}) => (
+  <div style={{marginBottom:14}}>
+    <div style={{width:30,height:3,borderRadius:2,background:color,marginBottom:6}}/>
+    <h3 style={{fontSize:15,fontWeight:800,color:C.dark,fontFamily:"Georgia,serif"}}>{children}</h3>
+  </div>
+);
+
+const Fld = ({label,hint,children}) => (
+  <div style={{marginBottom:14}}>
+    <label style={{fontSize:12,fontWeight:700,color:C.mid,display:"block",marginBottom:2}}>{label}</label>
+    {hint&&<div style={{fontSize:10,color:C.soft,marginBottom:4}}>{hint}</div>}
+    {children}
+  </div>
+);
+
+const Inp = ({label,hint,value,onChange,type="number",min,max,suffix,style:sty}) => (
+  <div style={{marginBottom:14,...sty}}>
+    <Fld label={label} hint={hint}>
+      <div style={{display:"flex",gap:6,alignItems:"center"}}>
+        <input type={type} value={value} min={min} max={max}
+          onChange={e=>onChange(e.target.value)}
+          style={{width:"100%",padding:"8px 12px",borderRadius:8,border:`1.5px solid ${C.sandDark}`,
+            fontSize:14,background:C.cream,color:C.dark,outline:"none",fontFamily:"inherit"}}/>
+        {suffix&&<span style={{fontSize:12,color:C.soft,whiteSpace:"nowrap"}}>{suffix}</span>}
+      </div>
+    </Fld>
+  </div>
+);
+
+const Sel = ({label,hint,value,onChange,options}) => (
+  <Fld label={label} hint={hint}>
+    <select value={value} onChange={e=>onChange(e.target.value)}
+      style={{width:"100%",padding:"8px 12px",borderRadius:8,border:`1.5px solid ${C.sandDark}`,
+        fontSize:13,background:C.cream,color:C.dark,outline:"none",fontFamily:"inherit"}}>
+      {options.map(o=><option key={o.v} value={o.v}>{o.l}</option>)}
+    </select>
+  </Fld>
+);
+
+const Tog = ({label,hint,value,onChange}) => (
+  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+    <div>
+      <div style={{fontSize:12,fontWeight:700,color:C.mid}}>{label}</div>
+      {hint&&<div style={{fontSize:10,color:C.soft}}>{hint}</div>}
+    </div>
+    <button onClick={()=>onChange(!value)} style={{width:48,height:26,borderRadius:13,border:"none",
+      cursor:"pointer",background:value?C.teal:C.sandDark,position:"relative",transition:"background 0.2s"}}>
+      <div style={{width:20,height:20,borderRadius:10,background:C.white,position:"absolute",
+        top:3,left:value?25:3,transition:"left 0.2s",boxShadow:"0 1px 4px rgba(0,0,0,0.2)"}}/>
+    </button>
+  </div>
+);
+
+const Alert = ({type="info",children}) => {
+  const m={info:{bg:C.tealPale,bd:C.tealLight,col:C.teal},
+    warn:{bg:"#fef9c3",bd:C.warning,col:"#854d0e"},
+    err:{bg:C.terPale,bd:C.ter,col:C.ter},
+    ok:{bg:"#dcfce7",bd:C.success,col:"#166534"}};
+  const s=m[type];
+  return <div style={{background:s.bg,border:`1px solid ${s.bd}`,borderRadius:10,
+    padding:"10px 14px",fontSize:12,color:s.col,lineHeight:1.6,marginBottom:14}}>{children}</div>;
+};
+
+const Stars = ({n,max=5}) => (
+  <span>{Array.from({length:max},(_,i)=>(
+    <span key={i} style={{color:i<n?C.gold:C.sandDark,fontSize:13}}>★</span>
+  ))}</span>
+);
+
+const StatusBadge = ({status}) => {
+  const m={done:{l:"✓ Validé",bg:"#dcfce7",c:"#166534"},partial:{l:"En cours",bg:"#fef9c3",c:"#854d0e"},empty:{l:"À remplir",bg:"#fee2e2",c:"#991b1b"}};
+  const s=m[status]||m.empty;
+  return <span style={{padding:"3px 10px",borderRadius:12,fontSize:11,fontWeight:700,background:s.bg,color:s.c}}>{s.l}</span>;
+};
+
+// ── TEAM FORM ─────────────────────────────────────────────────────
+function TeamForm({team,data,onChange}) {
+  const u = k => v => onChange({...data,[k]:v});
+  const pt = prefSum(data);
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:20}} className="fade-in">
+      <Card accent={team.color}>
+        <div style={{display:"flex",gap:12,alignItems:"center"}}>
+          <span style={{fontSize:36}}>{team.icon}</span>
+          <div>
+            <div style={{fontSize:18,fontWeight:800,color:C.dark,fontFamily:"Georgia,serif"}}>{team.label}</div>
+            <div style={{fontSize:12,color:C.soft,fontFamily:"sans-serif"}}>
+              Chef·fe : <b>{team.leader}</b> · {team.wc} WC à équiper
+              {team.terrain&&<span style={{marginLeft:8,padding:"1px 8px",borderRadius:8,background:C.terPale,color:C.ter,fontSize:10,fontWeight:700}}> ⛺ Terrain / Mer</span>}
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      {team.id==="arguin"&&<Alert type="ok">✅ Paramètres de l'Équipe Arguin pré-renseignés par Benoit. À ajuster si besoin puis re-valider.</Alert>}
+
+      <Card>
+        <Sec color={team.color}>A — Identification</Sec>
+        <Inp label="Votre nom (chef·fe d'équipe)" type="text" value={data.leadName} onChange={u("leadName")}/>
+      </Card>
+
+      <Card>
+        <Sec color={team.color}>B — Effectif féminin</Sec>
+        <Alert type="info">📝 Femmes susceptibles d'utiliser des protections périodiques disponibles sur leur lieu de travail.</Alert>
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+          <Inp label="Salariées permanentes" min={0} value={data.permanentW} onChange={u("permanentW")} suffix="femmes"/>
+          <Inp label="Salariées temporaires (moy./an)" min={0} value={data.temporaryW} onChange={u("temporaryW")} suffix="femmes"/>
+        </div>
+        <Inp label="% estimé de femmes intéressées" min={0} max={100} value={data.interestedPct}
+          onChange={v=>onChange({...data,interestedPct:Math.min(100,Math.max(0,Number(v)))})}
+          suffix="%" hint="Usage de dépannage au bureau"/>
+        {totalW(data)>0&&<Alert type="ok">→ Femmes concernées : <b>{intW(data)} / {Math.round(totalW(data))}</b> · ~<b>{calcUnits(data).total} protections/an</b> estimées</Alert>}
+      </Card>
+
+      <Card>
+        <Sec color={team.color}>C — Répartition par type de protection</Sec>
+        <Alert type={pt===100?"ok":"warn"}>
+          {pt===100?"✓ Total : 100%":`⚠️ Total actuel : ${pt}% — doit faire 100%`}
+        </Alert>
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+          <Inp label="🌿 Coupes menstruelles" min={0} max={100} suffix="%" value={data.prefCups} onChange={v=>onChange({...data,prefCups:Number(v)})} hint="Salariées permanentes uniquement"/>
+          <Inp label="🔵 Tampons avec applicateur" min={0} max={100} suffix="%" value={data.prefTWith} onChange={v=>onChange({...data,prefTWith:Number(v)})}/>
+          <Inp label="⚪ Tampons sans applicateur" min={0} max={100} suffix="%" value={data.prefTNo} onChange={v=>onChange({...data,prefTNo:Number(v)})}/>
+          <Inp label="🌸 Serviettes périodiques" min={0} max={100} suffix="%" value={data.prefPads} onChange={v=>onChange({...data,prefPads:Number(v)})}/>
+        </div>
+      </Card>
+
+      <Card>
+        <Sec color={team.color}>D — État des sanitaires</Sec>
+        <Alert type="warn">⚠️ Ces informations déterminent le type de contenant et les équipements hygiéniques recommandés.</Alert>
+        <Sel label="Type de sanitaires" value={data.wcType} onChange={u("wcType")}
+          options={[{v:"standard",l:"🚽 WC classique"},{v:"dry",l:"🌱 Toilettes sèches / compostières"},{v:"outdoor",l:"🏕️ Sanitaires extérieurs"},{v:"boat",l:"⛵ En mer / À bord"}]}/>
+        {data.wcType==="dry"&&<Alert type="ok">🌱 Natracare est compostable — prévoir un bac compost plutôt qu'une poubelle classique.</Alert>}
+        <Tog label="Point de lavage des mains disponible ?" value={data.hasWash} onChange={u("hasWash")} hint="Eau + savon ou gel hydroalcoolique"/>
+        {!data.hasWash&&<Alert type="err">❌ Sans lavage des mains : gel hydroalcoolique indispensable — ajouté automatiquement aux équipements.</Alert>}
+        <Sel label="Type de parois / sol" value={data.wallType} onChange={u("wallType")} hint="Influence le type de contenant"
+          options={[{v:"concrete",l:"🧱 Béton / Carrelage"},{v:"wood",l:"🪵 Bois / Planches"},{v:"outdoor",l:"🌿 Extérieur / Sol naturel"},{v:"boat",l:"⚓ Surface marine / Mobile"}]}/>
+        {(data.wallType==="wood"||data.wallType==="outdoor"||data.wallType==="boat")&&
+          <Alert type="warn">⚠️ Environnement sensible à l'humidité — prévoir un contenant hermétique (pot verre/céramique avec joint).</Alert>}
+        <Sel label="Humidité ambiante" value={data.humidity} onChange={u("humidity")}
+          options={[{v:"low",l:"🌤️ Sec / Normal"},{v:"medium",l:"💧 Légèrement humide"},{v:"high",l:"🌊 Humide / Marin"}]}/>
+      </Card>
+
+      <Card>
+        <Sec color={team.color}>E — Équipements hygiéniques</Sec>
+        <Tog label="Poubelle hygiénique à prévoir ?" value={data.needsBin} onChange={u("needsBin")} hint="Pour protections jetables"/>
+        {data.wcType==="dry"&&<Tog label="Bac compostable spécifique ?" value={data.needsCompost} onChange={u("needsCompost")} hint="Pour toilettes sèches — Natracare est compostable"/>}
+        <Tog label="Gel hydroalcoolique à installer ?" value={data.needsSanitizer||!data.hasWash} onChange={u("needsSanitizer")} hint="Indispensable si pas de point de lavage"/>
+      </Card>
+
+      <Card>
+        <Sec color={team.color}>F — Kit d'urgence terrain</Sec>
+        {team.terrain&&<Alert type="warn">⛺ Équipe terrain — kit d'urgence fortement recommandé pour les sorties longues.</Alert>}
+        <Tog label="Kit d'urgence protections à prévoir ?" value={data.needsEmergency} onChange={u("needsEmergency")} hint="Trousse de secours : serviettes + tampons + gel HA"/>
+        {data.needsEmergency&&
+          <Inp label="Contexte (facultatif)" type="text" value={data.emergencyCtx} onChange={u("emergencyCtx")} hint="Ex : surveillance RNN 7h en mer, animation terrain"/>}
+        {data.needsEmergency&&<Alert type="info">📦 Kit type : 4 serviettes + 4 tampons + 2 tampons-app + 2 sachets + 2 doses gel HA ≈ <b>5–8 €/kit</b></Alert>}
+      </Card>
+
+      <Card>
+        <Sec color={team.color}>G — Notes libres</Sec>
+        <textarea value={data.notes} onChange={e=>onChange({...data,notes:e.target.value})} rows={3}
+          placeholder="Contraintes particulières, besoins spécifiques..."
+          style={{width:"100%",padding:"10px 12px",borderRadius:8,border:`1.5px solid ${C.sandDark}`,
+            fontSize:13,background:C.cream,color:C.dark,outline:"none",fontFamily:"inherit",resize:"vertical"}}/>
+      </Card>
+
+      <Card accent={data.validated?C.success:C.warning}>
+        <Sec color={data.validated?C.success:C.warning}>{data.validated?"✅ Questionnaire validé":"⏳ Validation requise"}</Sec>
+        {!data.validated&&<Alert type="warn">Relisez vos réponses puis cliquez Valider. Xavier relira l'ensemble.</Alert>}
+        <button onClick={()=>onChange({...data,validated:!data.validated})}
+          style={{padding:"10px 24px",borderRadius:10,border:"none",cursor:"pointer",
+            background:data.validated?C.sandDark:C.teal,color:data.validated?C.dark:C.white,
+            fontWeight:700,fontSize:14,fontFamily:"inherit"}}>
+          {data.validated?"↩ Dé-valider pour modifier":"✓ Valider ce questionnaire"}
+        </button>
+        {data.validated&&<span style={{marginLeft:12,fontSize:12,color:C.teal,fontWeight:600}}>Validé par {data.leadName||team.leader}</span>}
+      </Card>
+    </div>
+  );
+}
+
+// ── ANALYSIS ─────────────────────────────────────────────────────
+function Analysis({teamsData}) {
+  const all={cups:0,tWith:0,tNo:0,pads:0,total:0};
+  const rows=[];
+  let needsBin=false,needsCompost=false,needsSanitizer=false,needsEmergency=false,needsHermetic=false;
+  TEAMS.forEach(t=>{
+    const d=teamsData[t.id]; if(!d) return;
+    const u=calcUnits(d);
+    all.cups+=u.cups;all.tWith+=u.tWith;all.tNo+=u.tNo;all.pads+=u.pads;all.total+=u.total;
+    if(d.needsBin) needsBin=true;
+    if(d.needsCompost) needsCompost=true;
+    if(d.needsSanitizer||!d.hasWash) needsSanitizer=true;
+    if(d.needsEmergency) needsEmergency=true;
+    if(d.wallType==="wood"||d.wallType==="outdoor"||d.wallType==="boat"||d.humidity==="high") needsHermetic=true;
+    rows.push({team:t,data:d,units:u});
+  });
+
+  const done = TEAMS.filter(t=>teamsData[t.id]?.validated).length;
+  if(done===0) return <Alert type="warn">⏳ Remplissez au moins un questionnaire pour voir l'analyse.</Alert>;
+
+  const extraEquip=[];
+  if(needsBin) extraEquip.push({icon:"🗑️",item:"Poubelle hygiénique",cost:"10–20 €/unité",note:"1 par sanitaire"});
+  if(needsCompost) extraEquip.push({icon:"🌱",item:"Bac compostable",cost:"15–30 €/unité",note:"Toilettes sèches · Natracare compostable"});
+  if(needsSanitizer) extraEquip.push({icon:"🧴",item:"Gel hydroalcoolique + support",cost:"5–12 €/point",note:"Manipulation hygiénique"});
+  if(needsHermetic) extraEquip.push({icon:"🫙",item:"Contenant hermétique (verre/céramique)",cost:"10–20 €/unité",note:"Parois bois ou humidité élevée"});
+  if(needsEmergency) extraEquip.push({icon:"🎒",item:"Kit d'urgence terrain",cost:"5–8 €/kit",note:"Trousse secours terrain/mer"});
+
+  const totalWC = TEAMS.reduce((s,t)=>teamsData[t.id]?s+t.wc:s,0);
+  const pBoxes=Math.ceil(all.pads/14),taBoxes=Math.ceil(all.tWith/16),tsBoxes=Math.ceil(all.tNo/20);
+  const prodCost=pBoxes*3.50+taBoxes*4.50+tsBoxes*5.00;
+  const contCost=totalWC*3*10;
+  const extraCost=(needsBin?4*15:0)+(needsSanitizer?4*8:0)+(needsEmergency?3*7:0);
+
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:20}} className="fade-in">
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:12}}>
+        {[
+          {l:"Équipes validées",v:`${done}/4`,c:done===4?C.teal:C.warning},
+          {l:"Femmes concernées",v:Object.values(teamsData).reduce((s,d)=>s+intW(d||{}),0),c:C.teal},
+          {l:"Unités/an estimées",v:`~${all.total}`,c:C.sage},
+          {l:"Sanitaires à équiper",v:totalWC,c:C.brownLight},
+        ].map((m,i)=>(
+          <Card key={i} style={{textAlign:"center"}}>
+            <div style={{fontSize:28,fontWeight:900,color:m.c,fontFamily:"Georgia,serif"}}>{m.v}</div>
+            <div style={{fontSize:11,color:C.soft,marginTop:4,fontFamily:"sans-serif"}}>{m.l}</div>
+          </Card>
+        ))}
+      </div>
+
+      <Card>
+        <Sec>Résumé par équipe</Sec>
+        <div style={{overflowX:"auto"}}>
+          <table style={{width:"100%",borderCollapse:"collapse",fontSize:12,fontFamily:"sans-serif"}}>
+            <thead><tr style={{background:C.sand}}>
+              {["Équipe","Tot.","Conc.","Cups/an","T+app","T-app","Serv.","Total","Alertes"].map(h=>(
+                <th key={h} style={{padding:"8px 10px",textAlign:"left",fontWeight:700,fontSize:10,color:C.mid,textTransform:"uppercase"}}>{h}</th>
+              ))}
+            </tr></thead>
+            <tbody>
+              {rows.map(({team,data,units})=>{
+                const alerts=[];
+                if(!data.hasWash) alerts.push("🧴");
+                if(data.wallType==="wood"||data.humidity==="high") alerts.push("🫙");
+                if(data.wcType==="dry") alerts.push("🌱");
+                if(data.needsEmergency) alerts.push("🎒");
+                return (
+                  <tr key={team.id} style={{borderBottom:`1px solid ${C.sandDark}`}}>
+                    <td style={{padding:"8px 10px",fontWeight:700,color:team.color}}>{team.icon} {team.label.replace("Équipe ","")}</td>
+                    <td style={{padding:"8px 10px",textAlign:"center"}}>{Math.round(totalW(data))}</td>
+                    <td style={{padding:"8px 10px",textAlign:"center",fontWeight:700,color:C.teal}}>{intW(data)}</td>
+                    <td style={{padding:"8px 10px",textAlign:"center"}}>{units.cups}</td>
+                    <td style={{padding:"8px 10px",textAlign:"center"}}>{units.tWith}</td>
+                    <td style={{padding:"8px 10px",textAlign:"center"}}>{units.tNo}</td>
+                    <td style={{padding:"8px 10px",textAlign:"center"}}>{units.pads}</td>
+                    <td style={{padding:"8px 10px",textAlign:"center",fontWeight:700,color:C.sage}}>{units.total}</td>
+                    <td style={{padding:"8px 10px",fontSize:14}}>{alerts.join(" ")}</td>
+                  </tr>
+                );
+              })}
+              <tr style={{background:C.tealPale,fontWeight:700}}>
+                <td style={{padding:"8px 10px",color:C.teal}}>TOTAL</td>
+                <td style={{padding:"8px 10px",textAlign:"center"}}>{Object.values(teamsData).reduce((s,d)=>s+Math.round(totalW(d||{})),0)}</td>
+                <td style={{padding:"8px 10px",textAlign:"center",color:C.teal}}>{Object.values(teamsData).reduce((s,d)=>s+intW(d||{}),0)}</td>
+                <td style={{padding:"8px 10px",textAlign:"center"}}>{all.cups}</td>
+                <td style={{padding:"8px 10px",textAlign:"center"}}>{all.tWith}</td>
+                <td style={{padding:"8px 10px",textAlign:"center"}}>{all.tNo}</td>
+                <td style={{padding:"8px 10px",textAlign:"center"}}>{all.pads}</td>
+                <td style={{padding:"8px 10px",textAlign:"center",color:C.teal,fontSize:15}}>{all.total}</td>
+                <td/>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      {extraEquip.length>0&&(
+        <Card>
+          <Sec color={C.ter}>⚠️ Équipements supplémentaires nécessaires</Sec>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:12}}>
+            {extraEquip.map((e,i)=>(
+              <div key={i} style={{background:C.sand,borderRadius:10,padding:"12px 14px"}}>
+                <div style={{fontSize:22,marginBottom:6}}>{e.icon}</div>
+                <div style={{fontWeight:700,fontSize:13,color:C.dark,fontFamily:"sans-serif"}}>{e.item}</div>
+                <div style={{fontWeight:700,color:C.ter,fontSize:13,marginTop:4,fontFamily:"sans-serif"}}>{e.cost}</div>
+                <div style={{fontSize:11,color:C.soft,marginTop:4,fontFamily:"sans-serif"}}>{e.note}</div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {all.total>0&&(
+        <Card>
+          <Sec>Estimation budgétaire — Natracare (option recommandée)</Sec>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:12}}>
+            {[
+              {l:"Produits/an",v:`~${Math.round(prodCost)} €`,sub:`${pBoxes} btes serv + ${taBoxes} T+app + ${tsBoxes} T-app`,c:C.teal},
+              {l:"Contenants (1×)",v:`~${contCost} €`,sub:`${totalWC} WC × 3 types × 10€`,c:C.brownLight},
+              {l:"Équip. hygiéniques (1×)",v:`~${extraCost} €`,sub:"Poubelles + gel HA + kits",c:C.ter},
+              {l:"TOTAL 1ère année",v:`~${Math.round(prodCost+contCost+extraCost)} €`,sub:`Récurrent : ~${Math.round(prodCost)} €/an`,c:C.teal},
+            ].map((m,i)=>(
+              <div key={i} style={{background:i===3?C.tealPale:C.sand,borderRadius:10,padding:"12px 14px",
+                borderTop:i===3?`3px solid ${C.teal}`:undefined}}>
+                <div style={{fontSize:11,color:C.soft,fontFamily:"sans-serif"}}>{m.l}</div>
+                <div style={{fontSize:22,fontWeight:900,color:m.c,fontFamily:"Georgia,serif"}}>{m.v}</div>
+                <div style={{fontSize:10,color:C.soft,marginTop:4,fontFamily:"sans-serif"}}>{m.sub}</div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+    </div>
+  );
+}
+
+// ── MARKET ───────────────────────────────────────────────────────
+function Market({allUnits}) {
+  const [exp,setExp]=useState(null);
+  const calcCost = p => {
+    if(!allUnits.total) return null;
+    const pB=Math.ceil(allUnits.pads/(p.pads.qty||14));
+    const taB=Math.ceil(allUnits.tWith/(p.tWith.qty||16));
+    const tsB=Math.ceil(allUnits.tNo/(p.tNo.qty||20));
+    const prod=(pB*(p.pads.box||p.pads.u*(p.pads.qty||14)))+(taB*(p.tWith.box||p.tWith.u*(p.tWith.qty||16)))+(tsB*(p.tNo.box||p.tNo.u*(p.tNo.qty||20)));
+    return Math.round(prod+(p.distrib?p.distrib.ttc:0));
+  };
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:20}} className="fade-in">
+      <Alert type="info">🔍 <b>Critères RSE retenus :</b> coton bio certifié GOTS · non blanchi au chlore · minimum de plastique · fabriqué en Europe ou France de préférence</Alert>
+
+      <Card>
+        <Sec>Prix à l'unité comparés</Sec>
+        <div style={{overflowX:"auto"}}>
+          <table style={{width:"100%",borderCollapse:"collapse",fontSize:12,fontFamily:"sans-serif"}}>
+            <thead><tr style={{background:C.dark}}>
+              {["Marque","Pays","Certif.","🌸 Serv. /u","🔵 T+app /u","⚪ T-app /u","Plastique","RSE","Lien"].map(h=>(
+                <th key={h} style={{padding:"9px 10px",textAlign:"left",color:C.white,fontSize:10,textTransform:"uppercase",letterSpacing:"0.05em"}}>{h}</th>
+              ))}
+            </tr></thead>
+            <tbody>
+              {PRODUCTS.map((p,i)=>(
+                <tr key={p.id} style={{background:p.id==="natracare"?"#e0f2f0":i%2===0?C.cream:C.white,borderBottom:`1px solid ${C.sandDark}`}}>
+                  <td style={{padding:"9px 10px",fontWeight:700,color:p.color}}>{p.id==="natracare"&&"⭐ "}{p.name}</td>
+                  <td style={{padding:"9px 10px"}}>{p.country}</td>
+                  <td style={{padding:"9px 10px",fontSize:10,color:C.mid}}>{p.certif}</td>
+                  {[p.pads,p.tWith,p.tNo].map((pr,j)=>(
+                    <td key={j} style={{padding:"9px 10px",fontWeight:p.id==="natracare"?700:400,color:p.id==="natracare"?C.teal:C.dark}}>
+                      <div>{pr.u.toFixed(2)} €/u</div>
+                      {pr.box&&<div style={{fontSize:9,color:C.soft}}>{pr.box.toFixed(2)}€/{pr.qty}u</div>}
+                      <a href={pr.link} target="_blank" rel="noreferrer" style={{fontSize:9,color:C.tealLight}}>🔗 voir</a>
+                    </td>
+                  ))}
+                  <td style={{padding:"9px 10px",fontSize:10,color:p.id==="cyclezen"?C.warning:p.id==="organyc"?C.gold:C.teal}}>{p.plastic}</td>
+                  <td style={{padding:"9px 10px"}}><Stars n={p.rse}/></td>
+                  <td style={{padding:"9px 10px"}}>
+                    <a href={p.pads.link} target="_blank" rel="noreferrer" style={{fontSize:11}}>🔗 Site</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",gap:14}}>
+        {PRODUCTS.map(p=>{
+          const cost=calcCost(p);
+          return (
+            <Card key={p.id} style={{borderTop:`4px solid ${p.color}`,cursor:"pointer",
+              boxShadow:exp===p.id?`0 8px 24px ${p.color}33`:undefined}}
+              onClick={()=>setExp(exp===p.id?null:p.id)}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:8}}>
+                <div>
+                  <Pill color={p.color}>{p.tier}</Pill>
+                  <div style={{fontSize:17,fontWeight:800,color:C.dark,fontFamily:"Georgia,serif",marginTop:4}}>{p.name} {p.country}</div>
+                </div>
+                <Stars n={p.rse}/>
+              </div>
+              <div style={{fontSize:11,color:C.mid,marginBottom:8,fontFamily:"sans-serif"}}>{p.note}</div>
+              {cost&&(
+                <div style={{background:C.sand,borderRadius:8,padding:"10px 12px",marginBottom:8}}>
+                  <div style={{fontSize:10,color:C.soft,fontFamily:"sans-serif"}}>Estimation annuelle (4 antennes)</div>
+                  <div style={{fontSize:20,fontWeight:900,color:p.color,fontFamily:"Georgia,serif"}}>~{cost} €/an TTC</div>
+                </div>
+              )}
+              {exp===p.id&&(
+                <div style={{marginTop:12,borderTop:`1px solid ${C.sandDark}`,paddingTop:12}}>
+                  <div style={{fontFamily:"sans-serif"}}>
+                    <div style={{fontSize:11,fontWeight:700,color:C.mid,marginBottom:6}}>🛒 Où acheter</div>
+                    <div style={{fontSize:12,color:C.tealLight,fontStyle:"italic",marginBottom:10}}>{p.where}</div>
+                    <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+                      {[{l:"🌸 Serviettes",pr:p.pads},{l:"🔵 T+app",pr:p.tWith},{l:"⚪ T-app",pr:p.tNo}].map((it,j)=>(
+                        <a key={j} href={it.pr.link} target="_blank" rel="noreferrer"
+                          style={{display:"inline-block",padding:"4px 10px",borderRadius:8,
+                            background:`${p.color}15`,color:p.color,fontSize:11,fontWeight:600,textDecoration:"none"}}>
+                          {it.l} → {it.pr.u.toFixed(2)}€/u 🔗
+                        </a>
+                      ))}
+                    </div>
+                    {p.distrib&&<Alert type="info">📦 <b>Distributeur disponible :</b> {p.distrib.ht}€ HT/an ({p.distrib.ttc}€ TTC) — test possible sur Équipe Arguin.</Alert>}
+                  </div>
+                </div>
+              )}
+              <div style={{fontSize:10,color:C.soft,marginTop:6,textAlign:"right",fontFamily:"sans-serif"}}>{exp===p.id?"▲ Réduire":"▼ Détails"}</div>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ── RECO ─────────────────────────────────────────────────────────
+function Reco({teamsData}) {
+  const all={cups:0,tWith:0,tNo:0,pads:0,total:0};
+  Object.values(teamsData).forEach(d=>{if(!d)return;const u=calcUnits(d);all.cups+=u.cups;all.tWith+=u.tWith;all.tNo+=u.tNo;all.pads+=u.pads;all.total+=u.total;});
+  const pB=Math.ceil(all.pads/14),taB=Math.ceil(all.tWith/16),tsB=Math.ceil(all.tNo/20);
+  const prod=pB*3.50+taB*4.50+tsB*5.00;
+  const totalWC=TEAMS.reduce((s,t)=>teamsData[t.id]?s+t.wc:s,0);
+  const cont=totalWC*3*10;
+  const done=TEAMS.filter(t=>teamsData[t.id]?.validated).length;
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:20}} className="fade-in">
+      {done<4&&<Alert type="warn">⏳ {done}/4 équipes validées. La recommandation sera complète une fois toutes les équipes renseignées.</Alert>}
+      <Card style={{background:"linear-gradient(135deg,#e0f2f0,#f0f9f8)",border:`2px solid ${C.tealLight}`}}>
+        <div style={{display:"flex",gap:14,alignItems:"flex-start",flexWrap:"wrap"}}>
+          <span style={{fontSize:40}}>🏆</span>
+          <div>
+            <Pill>Recommandation principale</Pill>
+            <div style={{fontSize:20,fontWeight:900,color:C.dark,fontFamily:"Georgia,serif",margin:"8px 0"}}>Natracare en boîtes — gestion interne SEPANSO</div>
+            <div style={{fontSize:13,color:C.dark,lineHeight:1.8,fontFamily:"sans-serif"}}>
+              Achat direct Natracare bio GOTS · Zéro plastique · Sans chlore · Boîtes adaptées par sanitaire · Gestion trimestrielle interne · Pas de prestataire obligatoire.
+            </div>
+            {all.total>0&&(
+              <div style={{marginTop:12,display:"flex",gap:14,flexWrap:"wrap"}}>
+                {[{l:"Récurrent/an",v:`~${Math.round(prod)} €`,c:C.teal},{l:"1ère année",v:`~${Math.round(prod+cont)} €`,c:C.sage},{l:"Par mois",v:`~${Math.round(prod/12)} €`,c:C.brownLight}].map((m,i)=>(
+                  <div key={i} style={{background:C.white,borderRadius:10,padding:"10px 16px"}}>
+                    <div style={{fontSize:11,color:C.soft,fontFamily:"sans-serif"}}>{m.l}</div>
+                    <div style={{fontSize:22,fontWeight:900,color:m.c,fontFamily:"Georgia,serif"}}>{m.v}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </Card>
+      <Card accent={C.ter}>
+        <div style={{display:"flex",gap:12,alignItems:"flex-start"}}>
+          <span style={{fontSize:28}}>📦</span>
+          <div>
+            <Pill color={C.ter}>Option complémentaire — À évaluer</Pill>
+            <div style={{fontSize:16,fontWeight:800,color:C.dark,fontFamily:"Georgia,serif",margin:"6px 0"}}>Distributeur Cyclezen — test 1 an (Équipe Arguin)</div>
+            <div style={{fontSize:12,color:C.dark,lineHeight:1.6,fontFamily:"sans-serif"}}>
+              1 distributeur 4 compartiments à <b>99€ HT/an</b> (118,80€ TTC) + recharges Natracare directes. Signal RH visible, installation simple. Budget total avec distributeur : <b>~{Math.round(prod+118.80)} €/an</b>.
+            </div>
+          </div>
+        </div>
+      </Card>
+      <Card>
+        <Sec>🚀 Plan d'action</Sec>
+        {[
+          {icon:"✅",t:"Valider les questionnaires",d:"Charlotte, Cyril, Benoit complètent. Xavier relit et valide l'ensemble.",who:"Chefs → Xavier",when:"Juin 2026"},
+          {icon:"🛒",t:"Commande test Natracare",d:"Commande pilote Arguin + Siège Tauzia.",who:"Gipsy Tramoni",when:"Juin 2026"},
+          {icon:"🫙",t:"Acquisition des contenants",d:"Boîtes adaptées aux conditions de chaque sanitaire.",who:"Gipsy Tramoni",when:"Juin 2026"},
+          {icon:"🧴",t:"Installation équipements hygiéniques",d:"Gel HA, poubelles ou bacs compostables selon alertes.",who:"Chefs d'équipe",when:"Juil. 2026"},
+          {icon:"🎒",t:"Kits d'urgence terrain",d:"Trousses pour Équipe Arguin (RNN) et Équipe Cousseau.",who:"Chefs d'équipe",when:"Juil. 2026"},
+          {icon:"📊",t:"Bilan à 6 mois",d:"Évaluation consommation, décision option Cyclezen.",who:"Gipsy + Direction",when:"Déc. 2026"},
+        ].map((s,i)=>(
+          <div key={i} style={{display:"flex",gap:12,marginBottom:14,alignItems:"flex-start"}}>
+            <div style={{width:34,height:34,borderRadius:17,background:C.tealPale,color:C.teal,fontWeight:900,fontSize:16,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{s.icon}</div>
+            <div style={{flex:1}}>
+              <div style={{fontWeight:700,fontSize:13,color:C.dark}}>{s.t}</div>
+              <div style={{fontSize:12,color:C.mid,marginTop:2,fontFamily:"sans-serif"}}>{s.d}</div>
+              <div style={{display:"flex",gap:8,marginTop:6,flexWrap:"wrap"}}>
+                <Pill>{s.who}</Pill><Pill color={C.brownLight}>{s.when}</Pill>
+              </div>
+            </div>
+          </div>
+        ))}
+      </Card>
+      <div style={{textAlign:"center",padding:16,borderTop:`1px solid ${C.sandDark}`,fontSize:11,color:C.soft,fontFamily:"sans-serif"}}>
+        Responsable : <b>Gipsy Tramoni</b> · SEPANSO Aquitaine · 05 56 66 45 87 · 07 61 95 45 20
+      </div>
+    </div>
+  );
+}
+
+// ── MAIN APP ─────────────────────────────────────────────────────
+function App() {
+  const [tab,setTab]=useState("accueil");
+  const [teamTab,setTeamTab]=useState("arguin");
+  const [data,setData]=useState({});
+  const [copied,setCopied]=useState(false);
+  const isInit=useRef(false);
+
+  // Load from URL hash on mount
+  useEffect(()=>{
+    const hash=window.location.hash;
+    if(hash.startsWith("#data=")) {
+      const decoded=decodeState(hash.slice(6));
+      if(decoded) { setData(decoded); isInit.current=true; return; }
+    }
+    // Default state
+    const init={};
+    TEAMS.forEach(t=>{init[t.id]=defaultData();});
+    init.arguin={...defaultData(),leadName:"Benoit",permanentW:"3",temporaryW:"1",
+      interestedPct:75,needsEmergency:true,emergencyCtx:"Surveillance RNN — sorties terrain/mer jusqu'à 7h",
+      prefCups:10,prefTWith:35,prefTNo:25,prefPads:30,validated:true};
+    setData(init);
+    isInit.current=true;
+  },[]);
+
+  // Update URL hash when data changes
+  useEffect(()=>{
+    if(!isInit.current) return;
+    const encoded=encodeState(data);
+    if(encoded) window.history.replaceState(null,null,`#data=${encoded}`);
+  },[data]);
+
+  const updateTeam = (teamId,d) => setData(prev=>({...prev,[teamId]:d}));
+
+  const copyLink = () => {
+    navigator.clipboard.writeText(window.location.href).then(()=>{
+      setCopied(true); setTimeout(()=>setCopied(false),2500);
+    });
+  };
+
+  const getStatus = (id) => {
+    const d=data[id]; if(!d||!d.leadName) return "empty";
+    if(d.validated) return "done";
+    if(d.permanentW||d.temporaryW) return "partial";
+    return "empty";
+  };
+
+  const allUnits={cups:0,tWith:0,tNo:0,pads:0,total:0};
+  Object.values(data).forEach(d=>{if(!d)return;const u=calcUnits(d);allUnits.cups+=u.cups;allUnits.tWith+=u.tWith;allUnits.tNo+=u.tNo;allUnits.pads+=u.pads;allUnits.total+=u.total;});
+
+  const TABS=[
+    {id:"accueil",l:"🏠 Accueil"},
+    {id:"questionnaire",l:"📝 Questionnaires"},
+    {id:"analyse",l:"📊 Analyse"},
+    {id:"marche",l:"🛒 Marché"},
+    {id:"reco",l:"🏆 Recommandation"},
+  ];
+
+  return (
+    <div style={{fontFamily:"Georgia,serif",background:C.cream,minHeight:"100vh",color:C.dark}}>
+      {/* HEADER */}
+      <div style={{background:"linear-gradient(135deg,#1a7a6e 0%,#1c4a44 100%)",color:C.white,padding:"16px 24px",borderBottom:`3px solid ${C.tealLight}`}}>
+        <div style={{maxWidth:1100,margin:"0 auto",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
+          <div style={{display:"flex",gap:14,alignItems:"center"}}>
+            <img src={window.LOGO_SRC} alt="SEPANSO" style={{width:58,height:58,borderRadius:10,flexShrink:0}}/>
+            <div>
+              <div style={{fontSize:10,letterSpacing:"0.2em",color:"#88cccc",textTransform:"uppercase",fontFamily:"sans-serif"}}>SEPANSO Aquitaine · Projet RH & RSE 2026</div>
+              <h1 style={{fontSize:20,fontWeight:900,margin:"2px 0",lineHeight:1.2}}>🌿 Protections Périodiques en Entreprise</h1>
+              <div style={{fontSize:11,color:"#a0d8d4",fontFamily:"sans-serif"}}>Outil collaboratif · Charlotte / Cyril / Benoit → Xavier → Gipsy Tramoni</div>
+            </div>
+          </div>
+          <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
+            <button onClick={copyLink} style={{padding:"8px 16px",borderRadius:10,border:`1px solid rgba(255,255,255,0.3)`,
+              background:copied?"#22c55e":"rgba(255,255,255,0.15)",color:C.white,fontWeight:700,fontSize:12,cursor:"pointer",fontFamily:"sans-serif",transition:"background 0.2s"}}>
+              {copied?"✅ Lien copié !":"🔗 Copier le lien de partage"}
+            </button>
+            {TEAMS.map(t=>(
+              <div key={t.id} style={{display:"flex",alignItems:"center",gap:5,background:"rgba(255,255,255,0.1)",borderRadius:8,padding:"4px 8px"}}>
+                <span style={{fontSize:13}}>{t.icon}</span>
+                <StatusBadge status={getStatus(t.id)}/>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* TABS */}
+      <div style={{background:C.white,borderBottom:`1px solid ${C.sandDark}`,position:"sticky",top:0,zIndex:10,boxShadow:"0 2px 8px rgba(26,122,110,0.08)"}}>
+        <div style={{maxWidth:1100,margin:"0 auto",display:"flex",overflowX:"auto"}}>
+          {TABS.map(t=>(
+            <button key={t.id} onClick={()=>setTab(t.id)} style={{
+              padding:"12px 18px",background:"none",border:"none",
+              borderBottom:tab===t.id?`3px solid ${C.teal}`:"3px solid transparent",
+              color:tab===t.id?C.teal:C.mid,fontWeight:tab===t.id?800:500,
+              fontSize:12,cursor:"pointer",whiteSpace:"nowrap",fontFamily:"sans-serif"}}>
+              {t.l}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* CONTENT */}
+      <div style={{maxWidth:1100,margin:"0 auto",padding:"24px 20px 40px"}}>
+
+        {tab==="accueil"&&(
+          <div style={{display:"flex",flexDirection:"column",gap:20}} className="fade-in">
+            <Card style={{background:"linear-gradient(135deg,#e0f2f0,#f0f9f8)",border:`2px solid ${C.tealLight}`}}>
+              <div style={{display:"flex",gap:16,alignItems:"flex-start",flexWrap:"wrap"}}>
+                <img src={window.LOGO_SRC} alt="SEPANSO" style={{width:80,height:80,borderRadius:12,flexShrink:0}}/>
+                <div>
+                  <div style={{fontSize:20,fontWeight:900,color:C.dark,marginBottom:8,fontFamily:"Georgia,serif"}}>Comment utiliser cet outil ?</div>
+                  <div style={{fontSize:13,color:C.dark,lineHeight:1.9,fontFamily:"sans-serif"}}>
+                    <b>1.</b> Chaque chef·fe (Charlotte, Cyril, Benoit, Xavier) remplit <b>📝 Questionnaires</b> pour son équipe, puis valide.<br/>
+                    <b>2.</b> Cliquez sur <b>🔗 Copier le lien de partage</b> en haut → envoyez le lien à la personne suivante.<br/>
+                    <b>3.</b> Elle ouvre le lien : elle voit les données déjà saisies, remplit sa partie, re-partage le lien.<br/>
+                    <b>4.</b> Xavier valide l'ensemble · Gipsy Tramoni consulte <b>🏆 Recommandation</b> pour le CSE.<br/>
+                    <div style={{marginTop:8,padding:"8px 12px",background:"rgba(26,122,110,0.08)",borderRadius:8,fontSize:12,color:C.teal}}>
+                      💡 <b>Le lien contient toutes les données</b> — chaque fois que vous cliquez "Copier le lien", vous partagez l'état actuel de l'outil avec tout ce qui a été renseigné.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+            <Alert type="ok">✅ <b>Équipe Arguin pré-renseignée par Benoit.</b> Paramètres de base déjà saisis — Benoit peut ajuster et re-valider si besoin.</Alert>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:14}}>
+              {TEAMS.map(t=>{
+                const status=getStatus(t.id);
+                const d=data[t.id];
+                return (
+                  <Card key={t.id} style={{borderTop:`4px solid ${t.color}`,cursor:"pointer",transition:"transform 0.15s",transform:"scale(1)"}}
+                    onClick={()=>{setTab("questionnaire");setTeamTab(t.id);}}>
+                    <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:10}}>
+                      <span style={{fontSize:28}}>{t.icon}</span>
+                      <StatusBadge status={status}/>
+                    </div>
+                    <div style={{fontSize:16,fontWeight:800,color:C.dark,fontFamily:"Georgia,serif",marginBottom:4}}>{t.label}</div>
+                    <div style={{fontSize:11,color:C.soft,fontFamily:"sans-serif"}}>
+                      Chef : {t.leader} · {t.wc} WC
+                      {t.terrain&&<span style={{marginLeft:6,padding:"1px 6px",borderRadius:6,background:C.terPale,color:C.ter,fontSize:10,fontWeight:700}}> ⛺ Terrain</span>}
+                    </div>
+                    {d?.permanentW&&(
+                      <div style={{marginTop:8,fontSize:12,color:t.color,fontFamily:"sans-serif",fontWeight:600}}>
+                        {Math.round(totalW(d))} femmes · {intW(d)} concernées · ~{calcUnits(d).total} u/an
+                      </div>
+                    )}
+                    <div style={{marginTop:10,fontSize:11,color:C.teal,fontFamily:"sans-serif"}}>→ Cliquer pour remplir</div>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {tab==="questionnaire"&&(
+          <div>
+            <div style={{display:"flex",gap:8,marginBottom:20,flexWrap:"wrap"}}>
+              {TEAMS.map(t=>(
+                <button key={t.id} onClick={()=>setTeamTab(t.id)} style={{
+                  padding:"8px 14px",borderRadius:10,border:`2px solid ${t.color}`,
+                  background:teamTab===t.id?t.color:C.white,
+                  color:teamTab===t.id?C.white:t.color,
+                  fontWeight:700,fontSize:12,cursor:"pointer",fontFamily:"sans-serif",
+                  display:"flex",alignItems:"center",gap:6}}>
+                  {t.icon} {t.label.replace("Équipe ","")}
+                  <StatusBadge status={getStatus(t.id)}/>
+                </button>
+              ))}
+            </div>
+            {TEAMS.filter(t=>t.id===teamTab).map(t=>(
+              <TeamForm key={t.id} team={t}
+                data={data[t.id]||defaultData()}
+                onChange={d=>updateTeam(t.id,d)}/>
+            ))}
+          </div>
+        )}
+
+        {tab==="analyse"&&<Analysis teamsData={data}/>}
+        {tab==="marche"&&<Market allUnits={allUnits}/>}
+        {tab==="reco"&&<Reco teamsData={data}/>}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
