@@ -577,12 +577,12 @@ function Reco({teamsData}) {
       <Card>
         <Sec>🚀 Plan d'action</Sec>
         {[
-          {icon:"✅",t:"Valider les questionnaires",d:"Charlotte, Cyril, Benoit complètent. Xavier relit et valide l'ensemble.",who:"Chefs → Xavier",when:"Juin 2026"},
-          {icon:"🛒",t:"Commande test Natracare",d:"Commande pilote Arguin + Siège Tauzia.",who:"Gipsy Tramoni",when:"Juin 2026"},
-          {icon:"🫙",t:"Acquisition des contenants",d:"Boîtes adaptées aux conditions de chaque sanitaire.",who:"Gipsy Tramoni",when:"Juin 2026"},
+          {icon:"✅",t:"Valider les questionnaires",d:"Charlotte, Cyril, Benoit et Xavier complètent chacun leur partie.",who:"Chefs → Xavier",when:"Juin 2026"},
+          {icon:"🛒",t:"Commande test Natracare",d:"Commande pilote Arguin + Siège Tauzia.",who:"SEPANSO Aquitaine",when:"Juin 2026"},
+          {icon:"🫙",t:"Acquisition des contenants",d:"Boîtes adaptées aux conditions de chaque sanitaire.",who:"SEPANSO Aquitaine",when:"Juin 2026"},
           {icon:"🧴",t:"Installation équipements hygiéniques",d:"Gel HA, poubelles ou bacs compostables selon alertes.",who:"Chefs d'équipe",when:"Juil. 2026"},
           {icon:"🎒",t:"Kits d'urgence terrain",d:"Trousses pour Équipe Arguin (RNN) et Équipe Cousseau.",who:"Chefs d'équipe",when:"Juil. 2026"},
-          {icon:"📊",t:"Bilan à 6 mois",d:"Évaluation consommation, décision option Cyclezen.",who:"Gipsy + Direction",when:"Déc. 2026"},
+          {icon:"📊",t:"Bilan à 6 mois",d:"Évaluation consommation, décision option Cyclezen.",who:"SEPANSO Aquitaine",when:"Déc. 2026"},
         ].map((s,i)=>(
           <div key={i} style={{display:"flex",gap:12,marginBottom:14,alignItems:"flex-start"}}>
             <div style={{width:34,height:34,borderRadius:17,background:C.tealPale,color:C.teal,fontWeight:900,fontSize:16,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{s.icon}</div>
@@ -597,7 +597,7 @@ function Reco({teamsData}) {
         ))}
       </Card>
       <div style={{textAlign:"center",padding:16,borderTop:`1px solid ${C.sandDark}`,fontSize:11,color:C.soft,fontFamily:"sans-serif"}}>
-        Responsable : <b>Gipsy Tramoni</b> · SEPANSO Aquitaine · 05 56 66 45 87 · 07 61 95 45 20
+        Initiative SEPANSO Aquitaine · 2026
       </div>
     </div>
   );
@@ -671,7 +671,7 @@ function App() {
             <div>
               <div style={{fontSize:10,letterSpacing:"0.2em",color:"#88cccc",textTransform:"uppercase",fontFamily:"sans-serif"}}>SEPANSO Aquitaine · Projet RH & RSE 2026</div>
               <h1 style={{fontSize:20,fontWeight:900,margin:"2px 0",lineHeight:1.2}}>🌿 Protections Périodiques en Entreprise</h1>
-              <div style={{fontSize:11,color:"#a0d8d4",fontFamily:"sans-serif"}}>Outil collaboratif · Charlotte / Cyril / Benoit → Xavier → Gipsy Tramoni</div>
+              <div style={{fontSize:11,color:"#a0d8d4",fontFamily:"sans-serif"}}>Outil collaboratif · Équipes SEPANSO Aquitaine</div>
             </div>
           </div>
           <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
@@ -718,7 +718,7 @@ function App() {
                     <b>1.</b> Chaque chef·fe (Charlotte, Cyril, Benoit, Xavier) remplit <b>📝 Questionnaires</b> pour son équipe, puis valide.<br/>
                     <b>2.</b> Cliquez sur <b>🔗 Copier le lien de partage</b> en haut → envoyez le lien à la personne suivante.<br/>
                     <b>3.</b> Elle ouvre le lien : elle voit les données déjà saisies, remplit sa partie, re-partage le lien.<br/>
-                    <b>4.</b> Xavier valide l'ensemble · Gipsy Tramoni consulte <b>🏆 Recommandation</b> pour le CSE.<br/>
+                    <b>4.</b> Xavier valide l'ensemble et consulte <b>🏆 Recommandation</b> pour prendre une décision.<br/>
                     <div style={{marginTop:8,padding:"8px 12px",background:"rgba(26,122,110,0.08)",borderRadius:8,fontSize:12,color:C.teal}}>
                       💡 <b>Le lien contient toutes les données</b> — chaque fois que vous cliquez "Copier le lien", vous partagez l'état actuel de l'outil avec tout ce qui a été renseigné.
                     </div>
